@@ -1,0 +1,47 @@
+From 532bbc875bbcb52ddbaa02600bb856d7e32b795e Mon Sep 17 00:00:00 2001
+From: John MacFarlane <jgm@berkeley.edu>
+Date: Mon, 17 Jun 2024 19:57:33 -0700
+Subject: [PATCH] Use latest commonmark-extensions.
+
+This fixes `auto_identifiers` and `ascii_auto_identifiers`
+extensions so that they substitute aliases for emojis,
+as documented.
+
+See #9876.
+---
+ pandoc.cabal         | 2 +-
+ stack.yaml           | 1 +
+ test/command/4742.md | 6 +++---
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/test/command/4742.md b/test/command/4742.md
+index a91dffb332f6..f213b889f43e 100644
+--- a/test/command/4742.md
++++ b/test/command/4742.md
+@@ -7,7 +7,7 @@ extension properly.
+ ^D
+ [ Header
+     1
+-    ( "non-ascii--raksmorgas" , [] , [] )
++    ( "non-ascii-warning-raksmorgas" , [] , [] )
+     [ Str "non"
+     , Space
+     , Str "ascii"
+@@ -29,7 +29,7 @@ so it survives...
+ ^D
+ [ Header
+     1
+-    ( "non-ascii-\65039-r\228ksm\246rg\229s" , [] , [] )
++    ( "non-ascii-warning-r\228ksm\246rg\229s" , [] , [] )
+     [ Str "non"
+     , Space
+     , Str "ascii"
+@@ -49,7 +49,7 @@ so it survives...
+ ^D
+ [ Header
+     1
+-    ( "non-ascii-\65039-r\228ksm\246rg\229s" , [] , [] )
++    ( "non-ascii-warning-r\228ksm\246rg\229s" , [] , [] )
+     [ Str "non"
+     , Space
+     , Str "ascii"

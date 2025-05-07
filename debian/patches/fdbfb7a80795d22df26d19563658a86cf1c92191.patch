@@ -1,0 +1,40 @@
+commit fdbfb7a80795d22df26d19563658a86cf1c92191
+Author: John MacFarlane <jgm@berkeley.edu>
+Date:   Fri Sep 13 09:32:36 2024 -0700
+
+    T.P.Shared addPandocAttributes - modify for new commonmark-pandoc.
+    
+    The new commonmark-pandoc version automatically adds the
+    attribute `wrapper="1"` on all Divs and Spans that
+    are introduced just as containers for attributes that belong
+    properly to their contents.  So we don't need to add the
+    attribute here.
+    
+    This gives much better results in some cases. Previously the
+    wrapper attribute was being added even for explicit Divs and
+    Spans in djot, but it is not needed in these cases.
+
+Index: b/test/command/7863.md
+===================================================================
+--- a/test/command/7863.md
++++ b/test/command/7863.md
+@@ -10,10 +10,17 @@ key:
+ Text
+ ^D
+ [ Div
+-    ( "" , [] , [ ( "data-pos" , "8:1-9:1" ) ] )
++    ( ""
++    , []
++    , [ ( "wrapper" , "1" ) , ( "data-pos" , "8:1-9:1" ) ]
++    )
+     [ Para
+         [ Span
+-            ( "" , [] , [ ( "data-pos" , "8:1-8:5" ) ] ) [ Str "Text" ]
++            ( ""
++            , []
++            , [ ( "wrapper" , "1" ) , ( "data-pos" , "8:1-8:5" ) ]
++            )
++            [ Str "Text" ]
+         ]
+     ]
+ ]

@@ -1,0 +1,36 @@
+From 4ca2de1715fa600ed087aaf88af164f104b04523 Mon Sep 17 00:00:00 2001
+From: John MacFarlane <jgm@berkeley.edu>
+Date: Tue, 27 Feb 2024 20:02:52 -0800
+Subject: [PATCH] Update test suite for latest skylighting-format-blaze-html.
+
+---
+ test/lhs-test.html     | 2 +-
+ test/lhs-test.html+lhs | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/test/lhs-test.html b/test/lhs-test.html
+index 290714e6d8c9..0c4f2e2e9631 100644
+--- a/test/lhs-test.html
++++ b/test/lhs-test.html
+@@ -179,7 +179,7 @@
+     }
+     @media print {
+     pre > code.sourceCode { white-space: pre-wrap; }
+-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
++    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+     }
+     pre.numberSource code
+       { counter-reset: source-line 0; }
+diff --git a/test/lhs-test.html+lhs b/test/lhs-test.html+lhs
+index c90ab93f07a9..582ff68b42a0 100644
+--- a/test/lhs-test.html+lhs
++++ b/test/lhs-test.html+lhs
+@@ -179,7 +179,7 @@
+     }
+     @media print {
+     pre > code.sourceCode { white-space: pre-wrap; }
+-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
++    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+     }
+     pre.numberSource code
+       { counter-reset: source-line 0; }
